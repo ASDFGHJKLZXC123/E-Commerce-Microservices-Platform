@@ -1,0 +1,42 @@
+# Shared defaults pulled by every service
+spring:
+  cloud:
+    discovery:
+      enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-me-to-a-long-random-string-at-least-256-bits-base64-encoded-0123456789abcdef}
+    access-ttl-minutes: ${JWT_ACCESS_TTL_MINUTES:15}
+    refresh-ttl-days: ${JWT_REFRESH_TTL_DAYS:7}
+    issuer: ecommerce-platform
+  internal-token: ${INTERNAL_SERVICE_TOKEN:dev-internal-token-change-me}
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{correlationId:-}] [${spring.application.name:-}] %logger{36} - %msg%n"

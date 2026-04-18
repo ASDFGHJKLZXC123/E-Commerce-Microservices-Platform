@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Payment received</title></head>
+<body>
+<h1>Payment received</h1>
+<p>Payment for order <strong th:text="${orderId}">order-id</strong> succeeded.</p>
+<p>Amount: <strong th:text="${amount}">0.00</strong> <span th:text="${currency}">USD</span></p>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Maven
+target/
+*.jar
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+*.log
+
+# Docker volumes
+data/
+
+# Mac
+.AppleDouble
+.LSOverride
+
+# Spring
+HELP.md
+!**/src/main/**/target/
+!**/src/test/**/target/
